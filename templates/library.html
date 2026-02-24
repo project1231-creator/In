@@ -1,0 +1,43 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Библиотека{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Библиотека знаний</div>
+    <div>{{ read_count }}/{{ total_articles }}</div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span>Прогресс чтения</span>
+        <span>{{ progress }}%</span>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ progress }}%;"></div>
+    </div>
+</div>
+
+{% for category in categories %}
+<div class="category-section">
+    <h3 class="category-title">
+        <span>{{ category.icon }}</span>
+        <span>{{ category.name }}</span>
+    </h3>
+    
+    {% for article in category.articles %}
+    <div class="article-card">
+        <div class="article-title">{{ article.title }}</div>
+        <div class="article-content">{{ article.content }}</div>
+        <div style="display: flex; gap: 12px;">
+            <span style="color: var(--text-secondary);"> {{ article.read_time }}</span>
+            {% if article.read %}
+            <span style="color: #4CAF50;"> Прочитано</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

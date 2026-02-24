@@ -1,0 +1,17 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Загрузка{% endblock %}
+
+{% block content %}
+<script>
+    let tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    
+    if (tg.initData) {
+        window.location.href = "/?tgWebAppData=" + encodeURIComponent(tg.initData);
+    } else {
+        window.location.href = "/";
+    }
+</script>
+{% endblock %}

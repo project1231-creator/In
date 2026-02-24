@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<div class="header">
+    <button class="back-button" onclick="history.back()"></button>
+    <div class="header-title">Статистика</div>
+    <div></div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_habits }}</div>
+        <div class="stat-label">Привычек</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_completed }}</div>
+        <div class="stat-label">Выполнено</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.achievements }}</div>
+        <div class="stat-label">Достижений</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.completed_goals }}</div>
+        <div class="stat-label">Целей</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Общая статистика</h3>
+    <div class="stats-row">
+        <span class="stats-label">Всего привычек</span>
+        <span class="stats-value">{{ stats.total_habits }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Всего выполнений</span>
+        <span class="stats-value">{{ stats.total_completed }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Активных целей</span>
+        <span class="stats-value">{{ stats.active_goals }}</span>
+    </div>
+    <div class="stats-row">
+        <span class="stats-label">Достижений</span>
+        <span class="stats-value">{{ stats.achievements }}</span>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Топ категорий</h3>
+    {% for cat in stats.category_stats %}
+    <div class="stats-row">
+        <span class="stats-label">{{ cat.category }}</span>
+        <span class="stats-value">{{ cat.count }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
